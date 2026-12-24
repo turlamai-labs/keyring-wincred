@@ -37,6 +37,6 @@ Only Windows supports credential operations. Missing entries return #f; deletion
 
 Legacy DPAPI migration is owned by Booklight and PodLens; do not remove old credentials before verified read-back and rollback testing.
 
-[API notes](docs/api.md) · [Implementation tracker](https://github.com/turlamai/keyring-wincred/issues/1)
+[API notes](docs/api.md) · [Implementation tracker](https://github.com/turlamai-labs/keyring-wincred/issues/1)
 
 MIT — see LICENSE.
