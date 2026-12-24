@@ -35,6 +35,6 @@ Windows PowerShell 下使用仓库绝对路径，例如 `"$($PWD.Path)"`。
 
 Booklight 和 PodLens 自行负责旧 DPAPI 凭据迁移；在读回验证和回滚测试通过前不得删除旧凭据。
 
-[API 说明](docs/api.md) · [实施任务](https://github.com/turlamai/keyring-wincred/issues/1)
+[API 说明](docs/api.md) · [实施任务](https://github.com/turlamai-labs/keyring-wincred/issues/1)
 
 MIT，详见 LICENSE。
