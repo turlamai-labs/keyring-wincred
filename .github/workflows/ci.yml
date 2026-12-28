@@ -24,6 +24,14 @@ jobs:
           if [ -d "$HOME/tools/openssl/bin" ]; then
             echo "$HOME/tools/openssl/bin" >> "$GITHUB_PATH"
           fi
+      # The runner's Racket installation persists between jobs; drop the package
+      # of an earlier run so the current sources are installed fresh.
+      - name: Remove package left by an earlier run
+        shell: bash
+        run: |
+          for scope in installation user; do
+            raco pkg uninstall --force --batch --no-setup --scope "$scope" keyring-wincred 2>/dev/null || true
+          done
       - run: raco pkg install --auto --name keyring-wincred --link "${{ github.workspace }}"
       - run: raco make backend/wincred.rkt
       - run: raco test -p keyring-wincred
