@@ -1,29 +1,29 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", "README.zh-CN.md"]
+  pull_request:
+    paths-ignore: ["README.md", "README.zh-CN.md"]
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     strategy:
       fail-fast: false
       matrix:
-        os: [[self-hosted, windows, x64], [self-hosted, linux, x64], macos-vmpal]
+        os: [windows-latest, ubuntu-latest, macos-latest]
         racket: ['9.0', '9.3']
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Use the Racket preinstalled on the shared runner
-        shell: bash
-        run: |
-          # Racket is preinstalled on every shared self-hosted runner.
-          version="${{ matrix.racket }}"
-          case "$version" in stable|current) version=9.3 ;; esac
-          echo "$HOME/tools/racket-$version/bin" >> "$GITHUB_PATH"
-          if [ -d "$HOME/tools/cmake/CMake.app/Contents/bin" ]; then
-            echo "$HOME/tools/cmake/CMake.app/Contents/bin" >> "$GITHUB_PATH"
-          fi
-          # The system openssl is LibreSSL without Ed25519.
-          if [ -d "$HOME/tools/openssl/bin" ]; then
-            echo "$HOME/tools/openssl/bin" >> "$GITHUB_PATH"
-          fi
+      - uses: Bogdanp/setup-racket@v1.14
+        with:
+          version: ${{ matrix.racket }}
+          architecture: ${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }}
+          variant: CS
       - run: raco pkg install --auto --name keyring-wincred --link "${{ github.workspace }}"
       - run: raco make backend/wincred.rkt
       - run: raco test -p keyring-wincred
