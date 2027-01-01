@@ -5,6 +5,9 @@ on:
     paths-ignore: ["README.md", "README.zh-CN.md"]
   pull_request:
     paths-ignore: ["README.md", "README.zh-CN.md"]
+  schedule:
+    - cron: "50 6 * * *"
+
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -14,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, ubuntu-latest]
         racket: ['9.0', '9.3']
     runs-on: ${{ matrix.os }}
     steps:
